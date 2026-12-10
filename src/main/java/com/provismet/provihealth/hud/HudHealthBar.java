@@ -16,14 +16,14 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -79,10 +79,16 @@ public class HudHealthBar implements HudElement {
     private int currentHealthWidth;
     private int currentVehicleHealthWidth;
 
+    private float tickDelta = 0f;
+
     @Override
-    public void extractRenderState (GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
-        float tickDelta = tickCounter.getGameTimeDeltaPartialTick(true);
-        if (this.healthBarDuration > 0f) this.healthBarDuration -= tickDelta;
+    public void update (DeltaTracker deltaTracker) {
+        this.tickDelta = deltaTracker.getGameTimeDeltaPartialTick(true);
+    }
+
+    @Override
+    public void extractRenderState (GuiGraphicsExtractor drawContext) {
+        if (this.healthBarDuration > 0f) this.healthBarDuration -= this.tickDelta;
         else this.reset();
 
 
@@ -109,7 +115,7 @@ public class HudHealthBar implements HudElement {
         EntityOptions entityOptions = ElementRegistry.getEntityOptions(this.target);
         HUDType hudType = entityOptions.getHudType(this.target);
 
-        float healthPercent = Mth.clamp(this.target.getHealth() / this.target.getMaxHealth(), 0f, 1f);
+        float healthPercent = Math.clamp(this.target.getHealth() / this.target.getMaxHealth(), 0f, 1f);
 
         HealthContainer mountHealth = HealthCalculator.getRecursiveMountHealth(target, Options.BarType.HUD);
         float vehicleHealthPercent = mountHealth != null ? mountHealth.getPercentage() : 0f;
@@ -127,10 +133,10 @@ public class HudHealthBar implements HudElement {
             // Render bars
             Identifier healthbarTexture = entityOptions.getHealthBar(this.target);
             this.renderBar(drawContext, healthbarTexture, BAR_WIDTH, 1); // Empty space
-            this.renderBar(drawContext, healthbarTexture, glideHealth(healthWidth, tickDelta * Options.hudGlide), 0); // Health
+            this.renderBar(drawContext, healthbarTexture, glideHealth(healthWidth, this.tickDelta * Options.hudGlide), 0); // Health
             if (mountHealth != null) {
                 this.renderMountBar(drawContext, healthbarTexture, MOUNT_BAR_WIDTH, 1); // Empty space
-                this.renderMountBar(drawContext, healthbarTexture, glideVehicleHealth(vehicleHealthWidth, tickDelta * Options.hudGlide), 0); // Health
+                this.renderMountBar(drawContext, healthbarTexture, glideVehicleHealth(vehicleHealthWidth, this.tickDelta * Options.hudGlide), 0); // Health
             }
 
             // Render entity group icon
@@ -149,13 +155,13 @@ public class HudHealthBar implements HudElement {
             // Render health value and heart icons
             int offsetFromMountBar = (mountHealth != null ? MOUNT_BAR_HEIGHT : 0);
             int healthX = this.drawTextAndGetWidth(drawContext, String.format("%d/%d", Math.round(this.target.getHealth()), Math.round(this.target.getMaxHealth())), infoLeftX, TEXT_BASE_Y + 1 + offsetFromMountBar, 0xFFFFFF, true); // Health Value
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, HEART, healthX, TEXT_BASE_Y + offsetFromMountBar, 0f, 0f, 9, 9, 9, 9, 9, 9);
+            drawContext.blit(GuiPipeline.TEXTURED, HEART, healthX, TEXT_BASE_Y + offsetFromMountBar, 0f, 0f, 9, 9, 9, 9, 9, 9);
 
             // Render armour icon if necessary
             int armourX = Minecraft.getInstance().font.width(String.format("%d/%d", Math.round(this.target.getMaxHealth()), Math.round(this.target.getMaxHealth()))) + infoLeftX + 18;
             if (this.target.getArmorValue() > 0) {
                 armourX = this.drawTextAndGetWidth(drawContext, String.format("%d", this.target.getArmorValue()), armourX, TEXT_BASE_Y + 1 + offsetFromMountBar, 0xFFFFFF, true);
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, ARMOUR, armourX, TEXT_BASE_Y + offsetFromMountBar, 0f, 0f, 9, 9, 9, 9, 9, 9);
+                drawContext.blit(GuiPipeline.TEXTURED, ARMOUR, armourX, TEXT_BASE_Y + offsetFromMountBar, 0f, 0f, 9, 9, 9, 9, 9, 9);
             }
 
             // Render mount health icon/text if necessary
@@ -167,7 +173,7 @@ public class HudHealthBar implements HudElement {
                 if (expectedLeftPixel < armourX) expectedLeftPixel = armourX + 10;
 
                 int mountHealthX = this.drawTextAndGetWidth(drawContext, mountHealthString, expectedLeftPixel, TEXT_BASE_Y + 1 + MOUNT_BAR_HEIGHT, 0xFFFFFF, true);
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, MOUNT_HEART, mountHealthX, TEXT_BASE_Y + MOUNT_BAR_HEIGHT, 0f, 0f, 9, 9, 9, 9, 9, 9);
+                drawContext.blit(GuiPipeline.TEXTURED, MOUNT_HEART, mountHealthX, TEXT_BASE_Y + MOUNT_BAR_HEIGHT, 0f, 0f, 9, 9, 9, 9, 9, 9);
             }
 
             if (Options.hudStatuses) {
@@ -177,7 +183,7 @@ public class HudHealthBar implements HudElement {
                     int effectXOffset = 0;
                     for (Holder<MobEffect> effect : effects) {
                         Identifier effectTexture = Hud.getMobEffectSprite(effect);
-                        drawContext.blitSprite(RenderPipelines.GUI_TEXTURED, effectTexture, EFFECT_X + effectXOffset, EFFECT_BASE_Y + offsetFromMountBar, 16, 16);
+                        drawContext.blitSprite(GuiPipeline.TEXTURED, effectTexture, EFFECT_X + effectXOffset, EFFECT_BASE_Y + offsetFromMountBar, 16, 16);
                         effectXOffset += EFFECT_X_OFFSET;
                     }
                 }
@@ -256,24 +262,24 @@ public class HudHealthBar implements HudElement {
     }
 
     private int glideHealth (int trueValue, float glideFactor) {
-        this.currentHealthWidth += (int)((float)(trueValue - this.currentHealthWidth) * Mth.clamp(glideFactor, 0.001f, 1f));
+        this.currentHealthWidth += (int)((float)(trueValue - this.currentHealthWidth) * Math.clamp(glideFactor, 0.001f, 1f));
         return this.currentHealthWidth;
     }
 
     private int glideVehicleHealth (int trueValue, float glideFactor) {
-        this.currentVehicleHealthWidth += (int)((float)(trueValue - this.currentVehicleHealthWidth) * Mth.clamp(glideFactor, 0.001f, 1f));
+        this.currentVehicleHealthWidth += (int)((float)(trueValue - this.currentVehicleHealthWidth) * Math.clamp(glideFactor, 0.001f, 1f));
         return this.currentVehicleHealthWidth;
     }
 
     private void renderBar (GuiGraphicsExtractor drawContext, Identifier texture, int width, int barIndex) {
         int barColour = ARGB.opaque(ColourHelper.lerpBarColour(1 - (float)width / (float)BAR_WIDTH, barIndex == 1 ? CommonColors.WHITE : Options.hudStartColour, Options.hudEndColour, barIndex == 0 && Options.hudGradient));
-        if (Options.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(RenderPipelines.GUI_TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y, BAR_Y + BAR_HEIGHT, 0f, (float)width / (float)BAR_WIDTH, barIndex / 2f, BAR_V2 + barIndex / 2f, barColour);
+        if (Options.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(GuiPipeline.TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y, BAR_Y + BAR_HEIGHT, 0f, (float)width / (float)BAR_WIDTH, barIndex / 2f, BAR_V2 + barIndex / 2f, barColour);
         else this.drawHorizontallyMirroredTexturedQuad(texture, drawContext, BAR_X + (BAR_WIDTH - width), BAR_X + BAR_WIDTH, BAR_Y, BAR_Y + BAR_HEIGHT, 0f, (float)width / (float)BAR_WIDTH, barIndex / 2f, BAR_V2 + barIndex / 2f, barColour);
     }
 
     private void renderMountBar (GuiGraphicsExtractor drawContext, Identifier texture, int width, int barIndex) {
         int barColour = ARGB.opaque(ColourHelper.lerpBarColour(1 - (float)width / (float)MOUNT_BAR_WIDTH, barIndex == 1 ? CommonColors.WHITE : Options.hudStartColour, Options.hudEndColour, barIndex == 0 && Options.hudGradient));
-        if (Options.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(RenderPipelines.GUI_TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y + BAR_HEIGHT, BAR_Y + BAR_HEIGHT + MOUNT_BAR_HEIGHT, 0f, ((float)width / (float)MOUNT_BAR_WIDTH) * MOUNT_BAR_U2, MOUNT_BAR_V1 + barIndex / 2f, MOUNT_BAR_V2 + barIndex / 2f, barColour);
+        if (Options.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(GuiPipeline.TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y + BAR_HEIGHT, BAR_Y + BAR_HEIGHT + MOUNT_BAR_HEIGHT, 0f, ((float)width / (float)MOUNT_BAR_WIDTH) * MOUNT_BAR_U2, MOUNT_BAR_V1 + barIndex / 2f, MOUNT_BAR_V2 + barIndex / 2f, barColour);
         else this.drawHorizontallyMirroredTexturedQuad(texture, drawContext, BAR_X + (MOUNT_BAR_WIDTH - width) + BAR_WIDTH_DIFF, BAR_X + BAR_WIDTH_DIFF + MOUNT_BAR_WIDTH, BAR_Y + BAR_HEIGHT, BAR_Y + BAR_HEIGHT + MOUNT_BAR_HEIGHT, 0f, ((float)width / (float)MOUNT_BAR_WIDTH) * MOUNT_BAR_U2, MOUNT_BAR_V1 + barIndex / 2f, MOUNT_BAR_V2 + barIndex / 2f, barColour);
     }
 
@@ -329,11 +335,11 @@ public class HudHealthBar implements HudElement {
      * @param colour Colour
      */
     private void drawTexturedQuad (Identifier texture, GuiGraphicsExtractor context, int x1, int x2, int y1, int y2, float u1, float u2, float v1, float v2, int colour) {
-        AbstractTexture abstractTexture = Minecraft.getInstance().getTextureManager().getTexture(texture);
+        TextureHandle abstractTexture = Minecraft.getInstance().getTextureManager().getTexture(texture);
         context.guiRenderState.addGuiElement(
             new BlitRenderState(
-                RenderPipelines.GUI_TEXTURED,
-                TextureSetup.singleTexture(abstractTexture.getTextureView(), abstractTexture.getSampler()),
+                GuiPipeline.TEXTURED,
+                TextureSetup.singleTexture(abstractTexture.textureView(), abstractTexture.sampler()),
                 context.pose(),
                 x1, y1,
                 x2, y2,

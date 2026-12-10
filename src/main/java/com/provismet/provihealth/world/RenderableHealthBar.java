@@ -13,7 +13,7 @@ import net.minecraft.util.Mth;
 public record RenderableHealthBar (Optional<Integer> teamColour, int index, float percentage, boolean isMount) implements SubmitNodeCollector.CustomGeometryRenderer {
     @Override
     public void render (PoseStack.Pose matrix, VertexConsumer vertexConsumer) {
-        float clampedPercentage = Mth.clamp(this.percentage, 0f, 1f);
+        float clampedPercentage = Math.clamp(this.percentage, 0f, 1f);
         float healthPercentage = 1 - clampedPercentage; // Just to decouple the colouring from the background image.
         if (this.index == 1) clampedPercentage = 1f;
         if (this.isMount) clampedPercentage = Mth.lerp(clampedPercentage, 3f / EntityHealthBar.TEXTURE_SIZE, 61f / EntityHealthBar.TEXTURE_SIZE);
