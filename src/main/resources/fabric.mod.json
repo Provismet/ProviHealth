@@ -14,12 +14,12 @@
 	},
 	"license": "Lily License v1.1",
 	"icon": "assets/provihealth/icon.png",
-	"environment": "client",
+	"environment": "*",
 	"entrypoints": {
-		"client": ["com.provismet.provihealth.ProviHealthClient"],
-		"fabric-datagen": ["com.provismet.provihealth.datagen.ProviHealthDatagen"],
-		"modmenu": ["com.provismet.provihealth.compat.ModMenuHook"],
-		"provihealth": ["com.provismet.provihealth.compat.SelfApiHook"]
+		"main": [ "com.provismet.provihealth.ProviHealth" ],
+		"client": [ "com.provismet.provihealth.client.ProviHealthClient" ],
+		"fabric-datagen": [ "com.provismet.provihealth.datagen.ProviHealthDatagen" ],
+		"modmenu": [ "com.provismet.provihealth.client.compat.ModMenuHook" ]
 	},
 	"mixins": [
 		"provihealth.mixins.json"

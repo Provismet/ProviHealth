@@ -13,6 +13,14 @@ base {
 
 loom {
 	accessWidenerPath = file("src/main/resources/provihealth.accesswidener")
+	splitEnvironmentSourceSets()
+
+	mods {
+		"provihealth" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
 }
 
 fabricApi {

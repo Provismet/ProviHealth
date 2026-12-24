@@ -4,12 +4,6 @@
     "compatibilityLevel": "JAVA_25",
     "mixins": [
     ],
-    "client": [
-        "EntityRendererMixin",
-        "EntityRenderStateMixin",
-        "LivingEntityMixin",
-        "ParticleManagerMixin"
-    ],
     "injectors": {
         "defaultRequire": 1
 	}
