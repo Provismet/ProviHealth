@@ -1,7 +1,7 @@
 package com.provismet.provihealth.client;
 
 import com.provismet.provihealth.client.api.ProviHealthApi;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import com.provismet.provihealth.client.hud.ElementRegistry;
 import com.provismet.provihealth.client.hud.HudHealthBar;
 import com.provismet.provihealth.client.particle.Particles;
@@ -48,7 +48,7 @@ public class ProviHealthClient implements ClientModInitializer {
         );
         ElementRegistry.sortTitles();
 
-        Options.load();
+        ProviHealthClientConfig.load();
         Particles.init();
         StatusEffectIdentifier.setup();
     }

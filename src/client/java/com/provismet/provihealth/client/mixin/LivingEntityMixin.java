@@ -1,6 +1,6 @@
 package com.provismet.provihealth.client.mixin;
 
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import com.provismet.provihealth.client.interfaces.IMixinLivingEntity;
 import com.provismet.provihealth.client.particle.HealthParticleEffect;
 import com.provismet.provihealth.client.util.HealthCalculator;
@@ -80,17 +80,17 @@ public abstract class LivingEntityMixin extends Entity implements IMixinLivingEn
         this.container.set(this.getHealth());
         this.container.setMaxHealth(this.getMaxHealth());
 
-        HealthContainer currentMountHealth = HealthCalculator.getRecursiveMountHealth(this, Options.BarType.WORLD);
+        HealthContainer currentMountHealth = HealthCalculator.getRecursiveMountHealth(this, ProviHealthClientConfig.BarType.WORLD);
         if (this.mountContainer == null || currentMountHealth == null) this.mountContainer = currentMountHealth;
         else this.mountContainer.setFrom(currentMountHealth);
 
         final Entity cameraEntity = Minecraft.getInstance().getCameraEntity();
-        if (cameraEntity != null && this != cameraEntity && this.distanceTo(Minecraft.getInstance().getCameraEntity()) <= Options.maxParticleDistance) {
-            if (this.container.getCurrent() < this.container.getPrevious() && Options.spawnDamageParticles) {
-                this.level().addParticle(new HealthParticleEffect(ARGB.color(Options.damageAlpha, Options.damageColour), Options.particleScale, Options.damageParticleTextColour, String.format("%d", (int)this.container.getPrevious() - (int)this.container.getCurrent())), this.getX(), this.getEyeY(), this.getZ(), 0f, 0f, 0f);
+        if (cameraEntity != null && this != cameraEntity && this.distanceTo(Minecraft.getInstance().getCameraEntity()) <= ProviHealthClientConfig.maxParticleDistance) {
+            if (this.container.getCurrent() < this.container.getPrevious() && ProviHealthClientConfig.spawnDamageParticles) {
+                this.level().addParticle(new HealthParticleEffect(ARGB.color(ProviHealthClientConfig.damageAlpha, ProviHealthClientConfig.damageColour), ProviHealthClientConfig.particleScale, ProviHealthClientConfig.damageParticleTextColour, String.format("%d", (int)this.container.getPrevious() - (int)this.container.getCurrent())), this.getX(), this.getEyeY(), this.getZ(), 0f, 0f, 0f);
             }
-            else if (this.container.getCurrent() > this.container.getPrevious() && Options.spawnHealingParticles) {
-                this.level().addParticle(new HealthParticleEffect(ARGB.color(Options.healingAlpha, Options.healingColour), Options.particleScale, Options.healingParticleTextColour, String.format("%d", (int)this.container.getCurrent() - (int)this.container.getPrevious())), this.getX(), this.getEyeY(), this.getZ(), 0f, 0f, 0f);
+            else if (this.container.getCurrent() > this.container.getPrevious() && ProviHealthClientConfig.spawnHealingParticles) {
+                this.level().addParticle(new HealthParticleEffect(ARGB.color(ProviHealthClientConfig.healingAlpha, ProviHealthClientConfig.healingColour), ProviHealthClientConfig.particleScale, ProviHealthClientConfig.healingParticleTextColour, String.format("%d", (int)this.container.getCurrent() - (int)this.container.getPrevious())), this.getX(), this.getEyeY(), this.getZ(), 0f, 0f, 0f);
             }
         }
     }

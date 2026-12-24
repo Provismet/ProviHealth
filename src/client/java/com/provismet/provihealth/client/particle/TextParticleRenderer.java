@@ -1,7 +1,7 @@
 package com.provismet.provihealth.client.particle;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import net.minecraft.client.Camera;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.particle.ParticleEngine;
@@ -39,7 +39,7 @@ public class TextParticleRenderer extends ParticleGroup<TextParticle> {
                     state.matrices,
                     0, 0,
                     Component.literal(state.text).getVisualOrderText(),
-                    Options.particleTextShadow,
+                    ProviHealthClientConfig.particleTextShadow,
                     Font.DisplayMode.POLYGON_OFFSET,
                     state.light,
                     state.colour,

@@ -1,7 +1,7 @@
 package com.provismet.provihealth.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import com.provismet.provihealth.client.hud.ElementRegistry;
 import com.provismet.provihealth.client.interfaces.IMixinEntityRenderState;
 import com.provismet.provihealth.client.interfaces.IMixinLivingEntity;
@@ -32,7 +32,7 @@ public abstract class EntityRendererMixin {
 
     @Inject(method="submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at=@At("HEAD"), cancellable=true)
     private void cancelLabel (EntityRenderState state, PoseStack matrices, SubmitNodeCollector queue, CameraRenderState cameraRenderState, CallbackInfo info) {
-        if (Options.overrideLabels &&  ((IMixinEntityRenderState)state).provi_Health$shouldRenderHealth()) info.cancel();
+        if (ProviHealthClientConfig.overrideLabels &&  ((IMixinEntityRenderState)state).provi_Health$shouldRenderHealth()) info.cancel();
     }
 
     @Inject(method="submit", at=@At("HEAD"))
@@ -54,7 +54,7 @@ public abstract class EntityRendererMixin {
             }
 
             mixinState.provi_Health$getHealth().lerp(tickDelta);
-            mixinState.provi_Health$setShouldRenderHealth(Options.shouldRenderHealthFor(living));
+            mixinState.provi_Health$setShouldRenderHealth(ProviHealthClientConfig.shouldRenderHealthFor(living));
             mixinState.provi_Health$setIsLiving(true);
             mixinState.provi_Health$setShouldRenderLabel(this.shouldShowName(entity, state.distanceToCameraSq));
 
@@ -66,7 +66,7 @@ public abstract class EntityRendererMixin {
             // If another valid entity is riding this one, don't render a healthbar.
             if ((living.isVehicle() &&
                 living.getFirstPassenger() instanceof LivingEntity livingRider &&
-                !Options.isBlacklisted(livingRider, Options.BarType.WORLD)) ||
+                !ProviHealthClientConfig.isBlacklisted(livingRider, ProviHealthClientConfig.BarType.WORLD)) ||
                 living == Minecraft.getInstance().player ||
                 !Visibility.isVisible(living)
             ) {

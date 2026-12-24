@@ -1,7 +1,7 @@
 package com.provismet.provihealth.client.particle;
 
-import com.provismet.provihealth.client.config.Options;
-import com.provismet.provihealth.client.config.Options.DamageParticleType;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.DamageParticleType;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -38,7 +38,7 @@ public class TextParticle extends Particle {
         this.yd = velocityY;
         this.zd = velocityZ;
 
-        if (Options.particleType == DamageParticleType.RISING) this.friction = 0.85f;
+        if (ProviHealthClientConfig.particleType == DamageParticleType.RISING) this.friction = 0.85f;
     }
 
     @Override
@@ -49,7 +49,7 @@ public class TextParticle extends Particle {
         if (this.age > this.lifetime / 2) this.scale -= this.maxScale / (this.lifetime / 2f);
         else if (this.scale < this.maxScale) this.scale += this.maxScale / 5f;
 
-        if (Options.particleType == DamageParticleType.GRAVITY) {
+        if (ProviHealthClientConfig.particleType == DamageParticleType.GRAVITY) {
             if (this.onGround) {
                 this.xd = 0;
                 this.yd = 0;

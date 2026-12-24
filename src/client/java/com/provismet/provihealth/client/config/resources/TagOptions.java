@@ -2,7 +2,7 @@ package com.provismet.provihealth.client.config.resources;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
@@ -32,7 +32,7 @@ public class TagOptions {
     private final Identifier border;
     private final Identifier healthBar;
     private final ItemStackTemplate icon;
-    private final Options.HUDType hudType;
+    private final ProviHealthClientConfig.HUDType hudType;
 
     public TagOptions (int priority, Identifier border, Identifier healthBar, ItemStackTemplate icon, String hudType) {
         this.priority = priority;
@@ -40,7 +40,7 @@ public class TagOptions {
         this.healthBar = healthBar;
         this.icon = icon;
         if (hudType == null) this.hudType = null;
-        else this.hudType = Options.HUDType.valueOf(hudType);
+        else this.hudType = ProviHealthClientConfig.HUDType.valueOf(hudType);
     }
 
     public TagOptions (int priority, Identifier border, Identifier healthBar, Item icon, String hudType) {
@@ -67,7 +67,7 @@ public class TagOptions {
     }
 
     @Nullable
-    public Options.HUDType getHudType () {
+    public ProviHealthClientConfig.HUDType getHudType () {
         return this.hudType;
     }
 }

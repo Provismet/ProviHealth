@@ -1,12 +1,12 @@
 package com.provismet.provihealth.client.compat;
 
-import com.provismet.provihealth.client.config.Options;
-import com.provismet.provihealth.client.config.Options.DamageParticleType;
-import com.provismet.provihealth.client.config.Options.HUDPortraitCompatMode;
-import com.provismet.provihealth.client.config.Options.HUDPosition;
-import com.provismet.provihealth.client.config.Options.HUDType;
-import com.provismet.provihealth.client.config.Options.SeeThroughText;
-import com.provismet.provihealth.client.config.Options.VisibilityType;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.DamageParticleType;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.HUDPortraitCompatMode;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.HUDPosition;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.HUDType;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.SeeThroughText;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.VisibilityType;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -31,336 +31,336 @@ public class ProviHealthConfigScreen {
         ConfigCategory particles = builder.getOrCreateCategory(Component.translatable("category.provihealth.particles"));
         ConfigCategory compatibility = builder.getOrCreateCategory(Component.translatable("category.provihealth.compat"));
 
-        hud.addEntry(entryBuilder.startIntField(Component.translatable("entry.provihealth.hudDuration"), Options.maxHealthBarTicks)
+        hud.addEntry(entryBuilder.startIntField(Component.translatable("entry.provihealth.hudDuration"), ProviHealthClientConfig.maxHealthBarTicks)
             .setDefaultValue(40)
             .setMin(0)
             .setTooltip(Component.translatable("tooltip.provihealth.hudDuration"))
-            .setSaveConsumer(newValue -> Options.maxHealthBarTicks = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.maxHealthBarTicks = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.showIcon"), Options.showHudIcon)
+        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.showIcon"), ProviHealthClientConfig.showHudIcon)
             .setDefaultValue(true)
-            .setSaveConsumer(newValue -> Options.showHudIcon = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.showHudIcon = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.hudPortraits"), Options.useCustomHudPortraits)
+        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.hudPortraits"), ProviHealthClientConfig.useCustomHudPortraits)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("tooltip.provihealth.hudPortraits"))
-            .setSaveConsumer(newValue -> Options.useCustomHudPortraits = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.useCustomHudPortraits = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.hudGlide"), Options.hudGlide)
+        hud.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.hudGlide"), ProviHealthClientConfig.hudGlide)
             .setDefaultValue(0.5f)
             .setMin(0.01f)
             .setMax(1f)
             .setTooltip(Component.translatable("tooltip.provihealth.glide"))
-            .setSaveConsumer(newValue -> Options.hudGlide = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudGlide = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.hudOffsetX"), HUDPosition.class, Options.hudPosition)
+        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.hudOffsetX"), HUDPosition.class, ProviHealthClientConfig.hudPosition)
             .setDefaultValue(HUDPosition.LEFT)
-            .setSaveConsumer(newValue -> Options.hudPosition = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudPosition = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startIntSlider(Component.translatable("entry.provihealth.hudOffsetY"), Options.hudOffsetPercent, 0, 100)
+        hud.addEntry(entryBuilder.startIntSlider(Component.translatable("entry.provihealth.hudOffsetY"), ProviHealthClientConfig.hudOffsetPercent, 0, 100)
             .setDefaultValue(0)
             .setTooltip(Component.translatable("tooltip.provihealth.hudOffsetY"))
-            .setSaveConsumer(newValue -> Options.hudOffsetPercent = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudOffsetPercent = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.hudTitles"), Options.hudTitles)
+        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.hudTitles"), ProviHealthClientConfig.hudTitles)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("tooltip.provihealth.hudTitles"))
-            .setSaveConsumer(newValue -> Options.hudTitles = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudTitles = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.hudStatuses"), Options.hudStatuses)
+        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.hudStatuses"), ProviHealthClientConfig.hudStatuses)
             .setDefaultValue(true)
-            .setSaveConsumer(newValue -> Options.hudStatuses = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudStatuses = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.gradient"), Options.hudGradient)
+        hud.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.gradient"), ProviHealthClientConfig.hudGradient)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("tooltip.provihealth.gradient"))
-            .setSaveConsumer(newValue -> Options.hudGradient = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudGradient = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barStartColour"), Options.hudStartColour)
+        hud.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barStartColour"), ProviHealthClientConfig.hudStartColour)
             .setDefaultValue(0x00C100)
-            .setSaveConsumer(newValue -> Options.hudStartColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudStartColour = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barEndColour"), Options.hudEndColour)
+        hud.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barEndColour"), ProviHealthClientConfig.hudEndColour)
             .setDefaultValue(0xFF0000)
-            .setSaveConsumer(newValue -> Options.hudEndColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hudEndColour = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.boss"), HUDType.class, Options.bossHUD)
+        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.boss"), HUDType.class, ProviHealthClientConfig.bossHUD)
             .setDefaultValue(HUDType.FULL)
-            .setSaveConsumer(newValue -> Options.bossHUD = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.bossHUD = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.hostile"), HUDType.class, Options.hostileHUD)
+        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.hostile"), HUDType.class, ProviHealthClientConfig.hostileHUD)
             .setDefaultValue(HUDType.FULL)
-            .setSaveConsumer(newValue -> Options.hostileHUD = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.hostileHUD = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.player"), HUDType.class, Options.playerHUD)
+        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.player"), HUDType.class, ProviHealthClientConfig.playerHUD)
             .setDefaultValue(HUDType.FULL)
-            .setSaveConsumer(newValue -> Options.playerHUD = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.playerHUD = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.other"), HUDType.class, Options.otherHUD)
+        hud.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.other"), HUDType.class, ProviHealthClientConfig.otherHUD)
             .setDefaultValue(HUDType.FULL)
-            .setSaveConsumer(newValue -> Options.otherHUD = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.otherHUD = newValue)
             .build()
         );
 
-        hud.addEntry(entryBuilder.startStrList(Component.translatable("entry.provihealth.blacklist"), Options.blacklistHUD)
+        hud.addEntry(entryBuilder.startStrList(Component.translatable("entry.provihealth.blacklist"), ProviHealthClientConfig.blacklistHUD)
             .setDefaultValue(List.of("minecraft:armor_stand"))
-            .setSaveConsumer(newValue -> Options.blacklistHUD = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.blacklistHUD = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.overrideLabels"), Options.overrideLabels)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.overrideLabels"), ProviHealthClientConfig.overrideLabels)
             .setDefaultValue(false)
-            .setSaveConsumer(newValue -> Options.overrideLabels = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.overrideLabels = newValue)
             .setTooltip(Component.translatable("tooltip.provihealth.overrideLabels"))
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.worldText"), Options.showTextInWorld)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.worldText"), ProviHealthClientConfig.showTextInWorld)
             .setDefaultValue(true)
-            .setSaveConsumer(newValue -> Options.showTextInWorld = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.showTextInWorld = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.worldShadows"), Options.worldShadows)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.worldShadows"), ProviHealthClientConfig.worldShadows)
             .setDefaultValue(true)
-            .setSaveConsumer(newValue -> Options.worldShadows = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldShadows = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.maxDistance"), Options.maxRenderDistance)
+        health.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.maxDistance"), ProviHealthClientConfig.maxRenderDistance)
             .setMin(0f)
             .setDefaultValue(24f)
             .setTooltip(Component.translatable("tooltip.provihealth.maxDistance"))
-            .setSaveConsumer(newValue -> Options.maxRenderDistance = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.maxRenderDistance = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.barScale"), Options.worldHealthBarScale)
+        health.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.barScale"), ProviHealthClientConfig.worldHealthBarScale)
             .setMin(0.01f)
             .setMax(3f)
             .setDefaultValue(1.5f)
-            .setSaveConsumer(newValue -> Options.worldHealthBarScale = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldHealthBarScale = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.worldOffsetY"), Options.worldOffsetY)
+        health.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.worldOffsetY"), ProviHealthClientConfig.worldOffsetY)
             .setDefaultValue(0f)
-            .setSaveConsumer(newValue -> Options.worldOffsetY = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldOffsetY = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.worldTitles"), Options.worldTitles)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.worldTitles"), ProviHealthClientConfig.worldTitles)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("tooltip.provihealth.worldTitles"))
-            .setSaveConsumer(newValue -> Options.worldTitles = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldTitles = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.tintBackground"), Options.tintBackground)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.tintBackground"), ProviHealthClientConfig.tintBackground)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("tooltip.provihealth.tintBackground"))
-            .setSaveConsumer(newValue -> Options.tintBackground = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.tintBackground = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.teamColours"), Options.useTeamColours)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.teamColours"), ProviHealthClientConfig.useTeamColours)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("tooltip.provihealth.teamColours"))
-            .setSaveConsumer(newValue -> Options.useTeamColours = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.useTeamColours = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.gradient"), Options.worldGradient)
+        health.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.gradient"), ProviHealthClientConfig.worldGradient)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("tooltip.provihealth.gradient"))
-            .setSaveConsumer(newValue -> Options.worldGradient = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldGradient = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barStartColour"), Options.worldStartColour)
+        health.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barStartColour"), ProviHealthClientConfig.worldStartColour)
             .setDefaultValue(0x00C100)
-            .setSaveConsumer(newValue -> Options.worldStartColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldStartColour = newValue)
             .build()
         );
 
-        health.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barEndColour"), Options.worldEndColour)
+        health.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.barEndColour"), ProviHealthClientConfig.worldEndColour)
             .setDefaultValue(0xFF0000)
-            .setSaveConsumer(newValue -> Options.worldEndColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.worldEndColour = newValue)
             .build()
         );
 
         health.addEntry(entryBuilder.startSubCategory(Component.translatable("subcategory.provihealth.boss"), Arrays.asList(
-                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, Options.bosses)
+                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, ProviHealthClientConfig.bosses)
                     .setDefaultValue(VisibilityType.ALWAYS_HIDE)
-                    .setSaveConsumer(newValue -> Options.bosses = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.bosses = newValue)
                     .build(),
-                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), Options.bossesVisibilityOverride)
+                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), ProviHealthClientConfig.bossesVisibilityOverride)
                     .setDefaultValue(false)
                     .setTooltip(Component.translatable("tooltip.provihealth.targetOverride"))
-                    .setSaveConsumer(newValue -> Options.bossesVisibilityOverride = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.bossesVisibilityOverride = newValue)
                     .build()
             ))
             .build()
         );
 
         health.addEntry(entryBuilder.startSubCategory(Component.translatable("subcategory.provihealth.hostile"), Arrays.asList(
-                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, Options.hostile)
+                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, ProviHealthClientConfig.hostile)
                     .setDefaultValue(VisibilityType.ALWAYS_SHOW)
-                    .setSaveConsumer(newValue -> Options.hostile = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.hostile = newValue)
                     .build(),
-                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), Options.hostileVisibilityOverride)
+                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), ProviHealthClientConfig.hostileVisibilityOverride)
                     .setDefaultValue(true)
                     .setTooltip(Component.translatable("tooltip.provihealth.targetOverride"))
-                    .setSaveConsumer(newValue -> Options.hostileVisibilityOverride = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.hostileVisibilityOverride = newValue)
                     .build()
             ))
             .build()
         );
 
         health.addEntry(entryBuilder.startSubCategory(Component.translatable("subcategory.provihealth.player"), Arrays.asList(
-                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, Options.players)
+                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, ProviHealthClientConfig.players)
                     .setDefaultValue(VisibilityType.HIDE_IF_FULL)
-                    .setSaveConsumer(newValue -> Options.players = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.players = newValue)
                     .build(),
-                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), Options.playersVisibilityOverride)
+                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), ProviHealthClientConfig.playersVisibilityOverride)
                     .setDefaultValue(true)
                     .setTooltip(Component.translatable("tooltip.provihealth.targetOverride"))
-                    .setSaveConsumer(newValue -> Options.playersVisibilityOverride = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.playersVisibilityOverride = newValue)
                     .build()
             ))
             .build()
         );
 
         health.addEntry(entryBuilder.startSubCategory(Component.translatable("subcategory.provihealth.other"), Arrays.asList(
-                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, Options.others)
+                entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.healthBar"), VisibilityType.class, ProviHealthClientConfig.others)
                     .setDefaultValue(VisibilityType.HIDE_IF_FULL)
-                    .setSaveConsumer(newValue -> Options.others = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.others = newValue)
                     .build(),
-                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), Options.othersVisibilityOverride)
+                entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.targetOverride"), ProviHealthClientConfig.othersVisibilityOverride)
                     .setDefaultValue(true)
                     .setTooltip(Component.translatable("tooltip.provihealth.targetOverride"))
-                    .setSaveConsumer(newValue -> Options.othersVisibilityOverride = newValue)
+                    .setSaveConsumer(newValue -> ProviHealthClientConfig.othersVisibilityOverride = newValue)
                     .build()
             ))
             .build()
         );
 
-        health.addEntry(entryBuilder.startStrList(Component.translatable("entry.provihealth.blacklist"), Options.blacklist)
+        health.addEntry(entryBuilder.startStrList(Component.translatable("entry.provihealth.blacklist"), ProviHealthClientConfig.blacklist)
             .setDefaultValue(List.of("minecraft:armor_stand"))
-            .setSaveConsumer(newValue -> Options.blacklist = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.blacklist = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.damageParticles"), Options.spawnDamageParticles)
+        particles.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.damageParticles"), ProviHealthClientConfig.spawnDamageParticles)
             .setDefaultValue(true)
-            .setSaveConsumer(newValue -> Options.spawnDamageParticles = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.spawnDamageParticles = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.healingParticles"), Options.spawnHealingParticles)
+        particles.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.healingParticles"), ProviHealthClientConfig.spawnHealingParticles)
             .setDefaultValue(false)
-            .setSaveConsumer(newValue -> Options.spawnHealingParticles = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.spawnHealingParticles = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.particleType"), DamageParticleType.class, Options.particleType)
+        particles.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.particleType"), DamageParticleType.class, ProviHealthClientConfig.particleType)
             .setDefaultValue(DamageParticleType.RISING)
-            .setSaveConsumer(newValue -> Options.particleType = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.particleType = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.damageColour"), Options.damageColour)
+        particles.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.damageColour"), ProviHealthClientConfig.damageColour)
             .setDefaultValue(0xFF0000)
-            .setSaveConsumer(newValue -> Options.damageColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.damageColour = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.damageAlpha"), Options.damageAlpha)
+        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.damageAlpha"), ProviHealthClientConfig.damageAlpha)
             .setDefaultValue(1f)
             .setMin(0f)
             .setMax(1f)
-            .setSaveConsumer(newValue -> Options.damageAlpha = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.damageAlpha = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.healingColour"), Options.healingColour)
+        particles.addEntry(entryBuilder.startColorField(Component.translatable("entry.provihealth.healingColour"), ProviHealthClientConfig.healingColour)
             .setDefaultValue(0x00FF00)
-            .setSaveConsumer(newValue -> Options.healingColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.healingColour = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.healingAlpha"), Options.healingAlpha)
+        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.healingAlpha"), ProviHealthClientConfig.healingAlpha)
             .setDefaultValue(1f)
             .setMin(0f)
             .setMax(1f)
-            .setSaveConsumer(newValue -> Options.healingAlpha = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.healingAlpha = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startAlphaColorField(Component.translatable("entry.provihealth.damageParticleTextColour"), Options.damageParticleTextColour)
+        particles.addEntry(entryBuilder.startAlphaColorField(Component.translatable("entry.provihealth.damageParticleTextColour"), ProviHealthClientConfig.damageParticleTextColour)
             .setDefaultValue(0xFFFFFFFF)
-            .setSaveConsumer(newValue -> Options.damageParticleTextColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.damageParticleTextColour = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startAlphaColorField(Component.translatable("entry.provihealth.healingParticleTextColour"), Options.healingParticleTextColour)
+        particles.addEntry(entryBuilder.startAlphaColorField(Component.translatable("entry.provihealth.healingParticleTextColour"), ProviHealthClientConfig.healingParticleTextColour)
             .setDefaultValue(0xFFFFFFFF)
-            .setSaveConsumer(newValue -> Options.healingParticleTextColour = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.healingParticleTextColour = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.particleTextShadow"), Options.particleTextShadow)
+        particles.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.provihealth.particleTextShadow"), ProviHealthClientConfig.particleTextShadow)
             .setDefaultValue(true)
-            .setSaveConsumer(newValue -> Options.particleTextShadow = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.particleTextShadow = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.particleScale"), Options.particleScale)
+        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.particleScale"), ProviHealthClientConfig.particleScale)
             .setDefaultValue(0.25f)
             .setMin(0.01f)
-            .setSaveConsumer(newValue -> Options.particleScale = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.particleScale = newValue)
             .build()
         );
 
-        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.maxParticleDistance"), Options.maxParticleDistance)
+        particles.addEntry(entryBuilder.startFloatField(Component.translatable("entry.provihealth.maxParticleDistance"), ProviHealthClientConfig.maxParticleDistance)
             .setDefaultValue(16f)
             .setMin(0f)
-            .setSaveConsumer(newValue -> Options.maxParticleDistance = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.maxParticleDistance = newValue)
             .build()
         );
 
-        compatibility.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.compatText"), SeeThroughText.class, Options.seeThroughTextType)
+        compatibility.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.compatText"), SeeThroughText.class, ProviHealthClientConfig.seeThroughTextType)
             .setDefaultValue(SeeThroughText.STANDARD)
             .setTooltip(Component.translatable("tooltip.provihealth.compatText"))
-            .setSaveConsumer(newValue -> Options.seeThroughTextType = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.seeThroughTextType = newValue)
             .build()
         );
 
@@ -373,13 +373,13 @@ public class ProviHealthConfigScreen {
         );
          */
 
-        compatibility.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.compatHud"), HUDPortraitCompatMode.class, Options.HUDCompat)
+        compatibility.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.provihealth.compatHud"), HUDPortraitCompatMode.class, ProviHealthClientConfig.HUDCompat)
             .setDefaultValue(HUDPortraitCompatMode.STANDARD)
-            .setSaveConsumer(newValue -> Options.HUDCompat = newValue)
+            .setSaveConsumer(newValue -> ProviHealthClientConfig.HUDCompat = newValue)
             .build()
         );
 
-        builder.setSavingRunnable(Options::save);
+        builder.setSavingRunnable(ProviHealthClientConfig::save);
         return builder.build();
     }
 }

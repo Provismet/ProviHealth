@@ -2,7 +2,7 @@ package com.provismet.provihealth.client.config.resources;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import com.provismet.provihealth.client.hud.ElementRegistry;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalEntityTypeTags;
 import net.minecraft.resources.Identifier;
@@ -32,20 +32,20 @@ public class EntityOptions {
     private final Identifier border;
     private final Identifier healthBar;
     private final ItemStack icon;
-    private final Options.HUDType hudType;
+    private final ProviHealthClientConfig.HUDType hudType;
 
     public EntityOptions (Identifier border, Identifier healthBar, ItemStack icon, String hudType) {
         this.border = border;
         this.healthBar = healthBar;
         this.icon = icon;
         if (hudType == null) this.hudType = null;
-        else this.hudType = Options.HUDType.valueOf(hudType);
+        else this.hudType = ProviHealthClientConfig.HUDType.valueOf(hudType);
     }
 
     @NotNull
     public Identifier getBorder (LivingEntity entity) {
         if (this.border == null) return Objects.requireNonNullElse(ElementRegistry.getOrCacheBorder(entity), ElementRegistry.DEFAULT_BORDER);
-        if (!Options.useCustomHudPortraits) return ElementRegistry.DEFAULT_BORDER;
+        if (!ProviHealthClientConfig.useCustomHudPortraits) return ElementRegistry.DEFAULT_BORDER;
         return this.border;
     }
 
@@ -62,16 +62,16 @@ public class EntityOptions {
     }
 
     @NotNull
-    public Options.HUDType getHudType (LivingEntity entity) {
-        if (Options.isBlacklisted(entity, Options.BarType.HUD)) return Options.HUDType.NONE;
+    public ProviHealthClientConfig.HUDType getHudType (LivingEntity entity) {
+        if (ProviHealthClientConfig.isBlacklisted(entity, ProviHealthClientConfig.BarType.HUD)) return ProviHealthClientConfig.HUDType.NONE;
         if (this.hudType == null) {
-            Options.HUDType fromCache = ElementRegistry.getOrCacheHudType(entity);
+            ProviHealthClientConfig.HUDType fromCache = ElementRegistry.getOrCacheHudType(entity);
             if (fromCache != null) return fromCache;
 
-            if (entity.is(ConventionalEntityTypeTags.BOSSES)) return Options.bossHUD;
-            else if (entity instanceof Monster) return Options.hostileHUD;
-            else if (entity instanceof Player) return Options.playerHUD;
-            else return Options.otherHUD;
+            if (entity.is(ConventionalEntityTypeTags.BOSSES)) return ProviHealthClientConfig.bossHUD;
+            else if (entity instanceof Monster) return ProviHealthClientConfig.hostileHUD;
+            else if (entity instanceof Player) return ProviHealthClientConfig.playerHUD;
+            else return ProviHealthClientConfig.otherHUD;
         }
         return this.hudType;
     }

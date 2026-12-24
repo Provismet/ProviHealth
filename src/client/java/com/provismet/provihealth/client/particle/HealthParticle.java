@@ -1,7 +1,7 @@
 package com.provismet.provihealth.client.particle;
 
 import com.provismet.lilylib.util.MoreMath;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -41,7 +41,7 @@ public class HealthParticle extends SingleQuadParticle {
         final double sign = this.random.nextBoolean() ? 1 : -1;
         final MoreMath.RightAngledTriangle triangle = new MoreMath.RightAngledTriangle(new Vec3(this.x, this.y, this.z), Minecraft.getInstance().player.getEyePosition());
 
-        switch (Options.particleType) {
+        switch (ProviHealthClientConfig.particleType) {
             case RISING:
                 this.setPos(this.x + 0.5 * -triangle.cosine() * sign, this.y, this.z + 0.5 * triangle.sine() * sign);
                 this.xd = 0;
@@ -93,7 +93,7 @@ public class HealthParticle extends SingleQuadParticle {
         this.oRoll = this.roll;
         this.roll += this.rotationSpeed;
 
-        if (Options.particleType == Options.DamageParticleType.GRAVITY) {
+        if (ProviHealthClientConfig.particleType == ProviHealthClientConfig.DamageParticleType.GRAVITY) {
             if (this.onGround) {
                 this.xd = 0;
                 this.yd = 0;

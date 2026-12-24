@@ -2,8 +2,8 @@ package com.provismet.provihealth.client.world;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.provismet.provihealth.client.ProviHealthClient;
-import com.provismet.provihealth.client.config.Options;
-import com.provismet.provihealth.client.config.Options.SeeThroughText;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.SeeThroughText;
 import com.provismet.provihealth.client.interfaces.IMixinEntityRenderState;
 import com.provismet.provihealth.client.util.HealthContainer;
 import net.minecraft.client.Minecraft;
@@ -36,9 +36,9 @@ public class EntityHealthBar {
         if (!mixinState.provi_Health$isLiving() || !mixinState.provi_Health$shouldRenderHealth() || Minecraft.getInstance().gui.hud.isHidden()) return;
 
         matrices.pushPose();
-        matrices.translate(0f, state.boundingBoxHeight + 0.45f - (0.003f / Options.worldHealthBarScale) + Options.worldOffsetY, 0f);
-        matrices.scale(Options.worldHealthBarScale, Options.worldHealthBarScale, Options.worldHealthBarScale);
-        matrices.translate(0f, (mixinState.provi_Health$shouldRenderLabel() && !Options.overrideLabels && !(state.isInvisible || (state instanceof LivingEntityRenderState livingState && livingState.isInvisibleToPlayer)) ? 0.02f + 0.3f / Options.worldHealthBarScale : 0f), 0f);
+        matrices.translate(0f, state.boundingBoxHeight + 0.45f - (0.003f / ProviHealthClientConfig.worldHealthBarScale) + ProviHealthClientConfig.worldOffsetY, 0f);
+        matrices.scale(ProviHealthClientConfig.worldHealthBarScale, ProviHealthClientConfig.worldHealthBarScale, ProviHealthClientConfig.worldHealthBarScale);
+        matrices.translate(0f, (mixinState.provi_Health$shouldRenderLabel() && !ProviHealthClientConfig.overrideLabels && !(state.isInvisible || (state instanceof LivingEntityRenderState livingState && livingState.isInvisibleToPlayer)) ? 0.02f + 0.3f / ProviHealthClientConfig.worldHealthBarScale : 0f), 0f);
         matrices.mulPose(cameraRenderState.viewRotationMatrix.invert(new Matrix4f())); // This is the problem.
 
         renderBars(mixinState, matrices, queue, false);
@@ -50,16 +50,16 @@ public class EntityHealthBar {
         }
 
         // Health Text
-        if (Options.showTextInWorld) {
+        if (ProviHealthClientConfig.showTextInWorld) {
             matrices.pushPose();
             matrices.scale(0.01f, -0.01f, 0.01f);
             final String healthString = String.format("%d/%d", Math.round(mixinState.provi_Health$getHealth().getCurrent()), Math.round(mixinState.provi_Health$getHealth().getMax()));
             final float lineHeight = 9;
 
             List<Component> titles = List.of(); // initialise an empty list
-            if (Options.worldTitles) titles = mixinState.provi_Health$getTitles();
+            if (ProviHealthClientConfig.worldTitles) titles = mixinState.provi_Health$getTitles();
 
-            if (Options.overrideLabels) {
+            if (ProviHealthClientConfig.overrideLabels) {
                 final Component targetName = EntityHealthBar.getName(state);
                 final float targetNameWidth = textRenderer.width(targetName);
 
@@ -79,9 +79,9 @@ public class EntityHealthBar {
                     nameY -= lineHeight;
                 }
 
-                if (mixinState.provi_Health$shouldRenderLabel() && !state.isDiscrete && Options.seeThroughTextType != SeeThroughText.NONE) {
-                    if (Options.seeThroughTextType == SeeThroughText.STANDARD) {
-                        if (Options.worldShadows) {
+                if (mixinState.provi_Health$shouldRenderLabel() && !state.isDiscrete && ProviHealthClientConfig.seeThroughTextType != SeeThroughText.NONE) {
+                    if (ProviHealthClientConfig.seeThroughTextType == SeeThroughText.STANDARD) {
+                        if (ProviHealthClientConfig.worldShadows) {
                             EntityHealthBar.renderFullText(textRenderer, targetName, healthString, titles, nameX + 1, nameY + 1, healthX + 1, healthY + 1, lineHeight, 1, 0xFF404040, false, matrices, queue, DisplayMode.NORMAL, LIGHT);
                         }
 
@@ -89,22 +89,22 @@ public class EntityHealthBar {
                         EntityHealthBar.renderFullText(textRenderer, targetName, healthString, titles, nameX, nameY, healthX, healthY, lineHeight, 0, CommonColors.WHITE, false, matrices, queue, DisplayMode.SEE_THROUGH, LIGHT);
                     }
                     else { // SeeThroughText.FULL
-                        EntityHealthBar.renderFullText(textRenderer, targetName, healthString, titles, nameX, nameY, healthX, healthY, lineHeight, 0, CommonColors.WHITE, Options.worldShadows, matrices, queue, DisplayMode.SEE_THROUGH, LIGHT);
+                        EntityHealthBar.renderFullText(textRenderer, targetName, healthString, titles, nameX, nameY, healthX, healthY, lineHeight, 0, CommonColors.WHITE, ProviHealthClientConfig.worldShadows, matrices, queue, DisplayMode.SEE_THROUGH, LIGHT);
                     }
                 }
                 else {
-                    EntityHealthBar.renderFullText(textRenderer, targetName, healthString, titles, nameX, nameY, healthX, healthY, lineHeight, 0, CommonColors.WHITE, Options.worldShadows, matrices, queue, DisplayMode.NORMAL, LIGHT);
+                    EntityHealthBar.renderFullText(textRenderer, targetName, healthString, titles, nameX, nameY, healthX, healthY, lineHeight, 0, CommonColors.WHITE, ProviHealthClientConfig.worldShadows, matrices, queue, DisplayMode.NORMAL, LIGHT);
                 }
             }
             else {
-                queue.submitText(matrices, -(textRenderer.width(healthString)) / 2f, -lineHeight, Component.literal(healthString).getVisualOrderText(), Options.worldShadows, DisplayMode.NORMAL, LIGHT, CommonColors.WHITE, 0, 0);
+                queue.submitText(matrices, -(textRenderer.width(healthString)) / 2f, -lineHeight, Component.literal(healthString).getVisualOrderText(), ProviHealthClientConfig.worldShadows, DisplayMode.NORMAL, LIGHT, CommonColors.WHITE, 0, 0);
 
                 float titleX;
                 float titleY = -lineHeight;
                 for (Component title : titles) {
                     titleX = -textRenderer.width(title) / 2f;
                     titleY -= lineHeight;
-                    queue.submitText(matrices, titleX, titleY, title.getVisualOrderText(), Options.worldShadows, DisplayMode.NORMAL, LIGHT, 0xFFFFFFFF, 0, 0);
+                    queue.submitText(matrices, titleX, titleY, title.getVisualOrderText(), ProviHealthClientConfig.worldShadows, DisplayMode.NORMAL, LIGHT, 0xFFFFFFFF, 0, 0);
                 }
             }
             matrices.popPose();

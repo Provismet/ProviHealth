@@ -2,7 +2,7 @@ package com.provismet.provihealth.client.world;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import com.provismet.provihealth.client.util.ColourHelper;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.util.ARGB;
@@ -37,14 +37,14 @@ public record RenderableHealthBar (Optional<Integer> teamColour, int index, floa
         final float Z = (float)this.index * -0.0001f;
 
         int colour;
-        if (!Options.tintBackground && this.index == 1) {
+        if (!ProviHealthClientConfig.tintBackground && this.index == 1) {
             colour = CommonColors.WHITE;
         }
-        else if (Options.useTeamColours && this.teamColour.isPresent()) {
+        else if (ProviHealthClientConfig.useTeamColours && this.teamColour.isPresent()) {
             colour = ARGB.opaque(this.teamColour.get());
         }
         else {
-            colour = ARGB.opaque(ColourHelper.lerpBarColour(healthPercentage, Options.worldStartColour, Options.worldEndColour, Options.worldGradient));
+            colour = ARGB.opaque(ColourHelper.lerpBarColour(healthPercentage, ProviHealthClientConfig.worldStartColour, ProviHealthClientConfig.worldEndColour, ProviHealthClientConfig.worldGradient));
         }
 
         int maxLight = 0xF000F0;

@@ -7,7 +7,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.provismet.provihealth.client.ProviHealthClient;
 import com.provismet.provihealth.client.api.ProviHealthApi;
-import com.provismet.provihealth.client.config.Options;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
 import com.provismet.provihealth.client.config.resources.EntityOptions;
 import com.provismet.provihealth.client.config.resources.TagOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,7 +39,7 @@ public class ElementRegistry implements ResourceManagerReloadListener {
     private static final Map<EntityType<?>, Identifier> borderCache = new HashMap<>();
     private static final Map<EntityType<?>, ItemStack> iconCache = new HashMap<>();
     private static final Map<EntityType<?>, Identifier> barCache = new HashMap<>();
-    private static final Map<EntityType<?>, Options.HUDType> hudCache = new HashMap<>();
+    private static final Map<EntityType<?>, ProviHealthClientConfig.HUDType> hudCache = new HashMap<>();
     private static final Map<EntityType<?>, EntityOptions> entityOptionCache = new HashMap<>(); // Preferred
     private static final Map<TagKey<EntityType<?>>, TagOptions> tagOptionsCache = new HashMap<>(); // Used to feed the others data
 
@@ -161,7 +161,7 @@ public class ElementRegistry implements ResourceManagerReloadListener {
     // Only used as a fallback when EntityOptions doesn't have it.
     @NotNull
     public static Identifier getOrCacheBorder (@Nullable LivingEntity entity) {
-        if (entity == null || !Options.useCustomHudPortraits) return DEFAULT_BORDER;
+        if (entity == null || !ProviHealthClientConfig.useCustomHudPortraits) return DEFAULT_BORDER;
         else {
             if (borderCache.containsKey(entity.getType())) return borderCache.get(entity.getType());
 
@@ -251,11 +251,11 @@ public class ElementRegistry implements ResourceManagerReloadListener {
     }
 
     @Nullable
-    public static Options.HUDType getOrCacheHudType (LivingEntity entity) {
+    public static ProviHealthClientConfig.HUDType getOrCacheHudType (LivingEntity entity) {
         if (entity == null) return null;
         if (hudCache.containsKey(entity.getType())) return hudCache.get(entity.getType());
 
-        Options.HUDType bestHud = null;
+        ProviHealthClientConfig.HUDType bestHud = null;
         int maxPriority = Integer.MIN_VALUE;
 
         // Read from assets

@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
-public class Options {
+public class ProviHealthClientConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("provihealth.json");
 
     public static int maxHealthBarTicks = 40;
@@ -114,8 +114,8 @@ public class Options {
     public static boolean isBlacklisted (Entity entity, @Nullable BarType barType) {
         return switch (barType) {
             case null -> false;
-            case WORLD -> Options.blacklist.contains(EntityType.getKey(entity.getType()).toString());
-            case HUD -> Options.blacklistHUD.contains(EntityType.getKey(entity.getType()).toString());
+            case WORLD -> ProviHealthClientConfig.blacklist.contains(EntityType.getKey(entity.getType()).toString());
+            case HUD -> ProviHealthClientConfig.blacklistHUD.contains(EntityType.getKey(entity.getType()).toString());
         };
     }
 

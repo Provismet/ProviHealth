@@ -1,10 +1,10 @@
 package com.provismet.provihealth.client.hud;
 
 import com.provismet.provihealth.client.ProviHealthClient;
-import com.provismet.provihealth.client.config.Options;
-import com.provismet.provihealth.client.config.Options.HUDPortraitCompatMode;
-import com.provismet.provihealth.client.config.Options.HUDPosition;
-import com.provismet.provihealth.client.config.Options.HUDType;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.HUDPortraitCompatMode;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.HUDPosition;
+import com.provismet.provihealth.client.config.ProviHealthClientConfig.HUDType;
 import com.provismet.provihealth.client.config.resources.EntityOptions;
 import com.provismet.provihealth.client.interfaces.IMixinEntityRenderState;
 import com.provismet.provihealth.client.interfaces.IMixinLivingEntity;
@@ -44,7 +44,6 @@ import java.util.List;
 public class HudHealthBar implements HudElement {
     public static final Identifier HEALTHBAR_LAYER = ProviHealthClient.identifier("healthbar_layer");
 
-    private static final Identifier COMPAT_BARS = ProviHealthClient.identifier("textures/gui/healthbars/bars_coloured.png");
     private static final Identifier HEART = ProviHealthClient.identifier("textures/gui/healthbars/icons/heart.png");
     private static final Identifier MOUNT_HEART = ProviHealthClient.identifier("textures/gui/healthbars/icons/mount_heart.png");
     private static final Identifier ARMOUR = ProviHealthClient.identifier("textures/gui/healthbars/icons/armour.png");
@@ -102,7 +101,7 @@ public class HudHealthBar implements HudElement {
             if (!Visibility.isVisible(living)) return;
             if (!living.equals(this.target)) isNewTarget = true;
             this.target = living;
-            this.healthBarDuration = Options.maxHealthBarTicks;
+            this.healthBarDuration = ProviHealthClientConfig.maxHealthBarTicks;
         }
 
         if (this.healthBarDuration <= 0f) return;
@@ -117,7 +116,7 @@ public class HudHealthBar implements HudElement {
 
         float healthPercent = Math.clamp(this.target.getHealth() / this.target.getMaxHealth(), 0f, 1f);
 
-        HealthContainer mountHealth = HealthCalculator.getRecursiveMountHealth(target, Options.BarType.HUD);
+        HealthContainer mountHealth = HealthCalculator.getRecursiveMountHealth(target, ProviHealthClientConfig.BarType.HUD);
         float vehicleHealthPercent = mountHealth != null ? mountHealth.getPercentage() : 0f;
 
         int healthWidth = Math.round(BAR_WIDTH * healthPercent);
@@ -133,22 +132,22 @@ public class HudHealthBar implements HudElement {
             // Render bars
             Identifier healthbarTexture = entityOptions.getHealthBar(this.target);
             this.renderBar(drawContext, healthbarTexture, BAR_WIDTH, 1); // Empty space
-            this.renderBar(drawContext, healthbarTexture, glideHealth(healthWidth, this.tickDelta * Options.hudGlide), 0); // Health
+            this.renderBar(drawContext, healthbarTexture, glideHealth(healthWidth, this.tickDelta * ProviHealthClientConfig.hudGlide), 0); // Health
             if (mountHealth != null) {
                 this.renderMountBar(drawContext, healthbarTexture, MOUNT_BAR_WIDTH, 1); // Empty space
-                this.renderMountBar(drawContext, healthbarTexture, glideVehicleHealth(vehicleHealthWidth, this.tickDelta * Options.hudGlide), 0); // Health
+                this.renderMountBar(drawContext, healthbarTexture, glideVehicleHealth(vehicleHealthWidth, this.tickDelta * ProviHealthClientConfig.hudGlide), 0); // Health
             }
 
             // Render entity group icon
             int infoLeftX = LEFT_TEXT_X;
             ItemStack icon = entityOptions.getIcon(this.target);
-            if (Options.hudPosition == HUDPosition.LEFT) {
+            if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) {
                 int expectedNameX = LEFT_TEXT_X + nameWidth + 2; // Starting point + width + 2 pixels of free space.
-                if (icon != null && Options.showHudIcon) drawContext.item(icon, Math.max(BAR_X + BAR_WIDTH - 16, expectedNameX), BAR_Y - 16);
+                if (icon != null && ProviHealthClientConfig.showHudIcon) drawContext.item(icon, Math.max(BAR_X + BAR_WIDTH - 16, expectedNameX), BAR_Y - 16);
             }
             else {
                 int expectedNameX = OFFSET_X - 18 - nameWidth; // Leftmost pixel of name, then left by 2 pixels, then left by 16 to make space for the icon.
-                if (icon != null && Options.showHudIcon) drawContext.item(icon, Math.min(BAR_X, expectedNameX), BAR_Y - 16);
+                if (icon != null && ProviHealthClientConfig.showHudIcon) drawContext.item(icon, Math.min(BAR_X, expectedNameX), BAR_Y - 16);
                 infoLeftX = BAR_X + 3;
             }
 
@@ -176,7 +175,7 @@ public class HudHealthBar implements HudElement {
                 drawContext.blit(GuiPipeline.TEXTURED, MOUNT_HEART, mountHealthX, TEXT_BASE_Y + MOUNT_BAR_HEIGHT, 0f, 0f, 9, 9, 9, 9, 9, 9);
             }
 
-            if (Options.hudStatuses) {
+            if (ProviHealthClientConfig.hudStatuses) {
                 List<Holder<MobEffect>> effects = ((IMixinLivingEntity)this.target).provi_Health$getClientSideStatusEffects();
 
                 if (!effects.isEmpty()) {
@@ -190,13 +189,13 @@ public class HudHealthBar implements HudElement {
             }
         }
 
-        if (Options.hudTitles && hudType.showTitles) {
+        if (ProviHealthClientConfig.hudTitles && hudType.showTitles) {
             List<Component> titles = ElementRegistry.getTitle(this.target, false, true).reversed();
 
             int titleX = 5;
             int titleY = OFFSET_Y + FRAME_LENGTH + 5;
 
-            if (Options.hudPosition == HUDPosition.LEFT) {
+            if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) {
                 for (Component title : titles) {
                     drawContext.text(Minecraft.getInstance().font, title, titleX, titleY, CommonColors.WHITE, true);
                     titleY += 10;
@@ -213,7 +212,7 @@ public class HudHealthBar implements HudElement {
 
         if (hudType.showPortrait) {
             // Render Portrait Background and Text (foreground comes later)
-            if (Options.hudPosition == HUDPosition.LEFT) {
+            if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) {
                 this.drawTexturedWhiteQuad(entityOptions.getBorder(this.target), drawContext, 0, OFFSET_Y, 48f, 0f, FRAME_LENGTH, FRAME_LENGTH, FRAME_LENGTH * 2, FRAME_LENGTH); // Background
                 drawContext.text(Minecraft.getInstance().font, this.getName(this.target), LEFT_TEXT_X, BAR_Y - BAR_HEIGHT, CommonColors.WHITE, true); // Name
             }
@@ -223,16 +222,16 @@ public class HudHealthBar implements HudElement {
             }
 
             // Render Paper Doll
-            if (Options.HUDCompat == HUDPortraitCompatMode.STANDARD) {
+            if (ProviHealthClientConfig.HUDCompat == HUDPortraitCompatMode.STANDARD) {
                 float prevTargetHeadYaw = this.target.yHeadRot;
                 float prevPrevTargetHeadYaw = this.target.yHeadRotO;
                 float prevTargetBodyYaw = this.target.yBodyRot;
                 float prevPrevTargetBodyYaw = this.target.yBodyRotO;
 
-                this.target.yBodyRot = Options.hudPosition.portraitYAW;
-                this.target.yBodyRotO = Options.hudPosition.portraitYAW;
-                this.target.yHeadRot = Options.hudPosition.portraitYAW;
-                this.target.yHeadRotO = Options.hudPosition.portraitYAW;
+                this.target.yBodyRot = ProviHealthClientConfig.hudPosition.portraitYAW;
+                this.target.yBodyRotO = ProviHealthClientConfig.hudPosition.portraitYAW;
+                this.target.yHeadRot = ProviHealthClientConfig.hudPosition.portraitYAW;
+                this.target.yHeadRotO = ProviHealthClientConfig.hudPosition.portraitYAW;
 
                 this.drawEntity(drawContext, (new Quaternionf()).rotateZ(3.1415927f));
 
@@ -241,13 +240,13 @@ public class HudHealthBar implements HudElement {
                 this.target.yBodyRot = prevTargetBodyYaw;
                 this.target.yBodyRotO = prevPrevTargetBodyYaw;
             }
-            else if (Options.HUDCompat == HUDPortraitCompatMode.COMPAT) {
-                float yawOffset = -(Options.hudPosition.portraitYAW - this.target.getVisualRotationYInDegrees()) / Mth.RAD_TO_DEG;
+            else if (ProviHealthClientConfig.HUDCompat == HUDPortraitCompatMode.COMPAT) {
+                float yawOffset = -(ProviHealthClientConfig.hudPosition.portraitYAW - this.target.getVisualRotationYInDegrees()) / Mth.RAD_TO_DEG;
                 this.drawEntity(drawContext, (new Quaternionf()).rotateZ(3.1415927f).rotateY(yawOffset));
             }
 
             // Draw portrait background.
-            if (Options.hudPosition == HUDPosition.LEFT) {
+            if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) {
                 this.drawTexturedWhiteQuad(entityOptions.getBorder(this.target), drawContext, 0, OFFSET_Y, 0f, 0f, FRAME_LENGTH, FRAME_LENGTH, FRAME_LENGTH * 2, FRAME_LENGTH);
             }
             else {
@@ -272,14 +271,14 @@ public class HudHealthBar implements HudElement {
     }
 
     private void renderBar (GuiGraphicsExtractor drawContext, Identifier texture, int width, int barIndex) {
-        int barColour = ARGB.opaque(ColourHelper.lerpBarColour(1 - (float)width / (float)BAR_WIDTH, barIndex == 1 ? CommonColors.WHITE : Options.hudStartColour, Options.hudEndColour, barIndex == 0 && Options.hudGradient));
-        if (Options.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(GuiPipeline.TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y, BAR_Y + BAR_HEIGHT, 0f, (float)width / (float)BAR_WIDTH, barIndex / 2f, BAR_V2 + barIndex / 2f, barColour);
+        int barColour = ARGB.opaque(ColourHelper.lerpBarColour(1 - (float)width / (float)BAR_WIDTH, barIndex == 1 ? CommonColors.WHITE : ProviHealthClientConfig.hudStartColour, ProviHealthClientConfig.hudEndColour, barIndex == 0 && ProviHealthClientConfig.hudGradient));
+        if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(GuiPipeline.TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y, BAR_Y + BAR_HEIGHT, 0f, (float)width / (float)BAR_WIDTH, barIndex / 2f, BAR_V2 + barIndex / 2f, barColour);
         else this.drawHorizontallyMirroredTexturedQuad(texture, drawContext, BAR_X + (BAR_WIDTH - width), BAR_X + BAR_WIDTH, BAR_Y, BAR_Y + BAR_HEIGHT, 0f, (float)width / (float)BAR_WIDTH, barIndex / 2f, BAR_V2 + barIndex / 2f, barColour);
     }
 
     private void renderMountBar (GuiGraphicsExtractor drawContext, Identifier texture, int width, int barIndex) {
-        int barColour = ARGB.opaque(ColourHelper.lerpBarColour(1 - (float)width / (float)MOUNT_BAR_WIDTH, barIndex == 1 ? CommonColors.WHITE : Options.hudStartColour, Options.hudEndColour, barIndex == 0 && Options.hudGradient));
-        if (Options.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(GuiPipeline.TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y + BAR_HEIGHT, BAR_Y + BAR_HEIGHT + MOUNT_BAR_HEIGHT, 0f, ((float)width / (float)MOUNT_BAR_WIDTH) * MOUNT_BAR_U2, MOUNT_BAR_V1 + barIndex / 2f, MOUNT_BAR_V2 + barIndex / 2f, barColour);
+        int barColour = ARGB.opaque(ColourHelper.lerpBarColour(1 - (float)width / (float)MOUNT_BAR_WIDTH, barIndex == 1 ? CommonColors.WHITE : ProviHealthClientConfig.hudStartColour, ProviHealthClientConfig.hudEndColour, barIndex == 0 && ProviHealthClientConfig.hudGradient));
+        if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) drawContext.innerBlit(GuiPipeline.TEXTURED, texture, BAR_X, BAR_X + width, BAR_Y + BAR_HEIGHT, BAR_Y + BAR_HEIGHT + MOUNT_BAR_HEIGHT, 0f, ((float)width / (float)MOUNT_BAR_WIDTH) * MOUNT_BAR_U2, MOUNT_BAR_V1 + barIndex / 2f, MOUNT_BAR_V2 + barIndex / 2f, barColour);
         else this.drawHorizontallyMirroredTexturedQuad(texture, drawContext, BAR_X + (MOUNT_BAR_WIDTH - width) + BAR_WIDTH_DIFF, BAR_X + BAR_WIDTH_DIFF + MOUNT_BAR_WIDTH, BAR_Y + BAR_HEIGHT, BAR_Y + BAR_HEIGHT + MOUNT_BAR_HEIGHT, 0f, ((float)width / (float)MOUNT_BAR_WIDTH) * MOUNT_BAR_U2, MOUNT_BAR_V1 + barIndex / 2f, MOUNT_BAR_V2 + barIndex / 2f, barColour);
     }
 
@@ -291,12 +290,12 @@ public class HudHealthBar implements HudElement {
     }
 
     private void adjustForScreenSize () {
-        OFFSET_Y = Math.min((int)(Minecraft.getInstance().getWindow().getGuiScaledHeight() * (Options.hudOffsetPercent / 100f)), Minecraft.getInstance().getWindow().getGuiScaledHeight() - FRAME_LENGTH);
+        OFFSET_Y = Math.min((int)(Minecraft.getInstance().getWindow().getGuiScaledHeight() * (ProviHealthClientConfig.hudOffsetPercent / 100f)), Minecraft.getInstance().getWindow().getGuiScaledHeight() - FRAME_LENGTH);
         BAR_Y = OFFSET_Y + FRAME_LENGTH / 2 - (BAR_HEIGHT + MOUNT_BAR_HEIGHT) / 2;
         TEXT_BASE_Y = BAR_Y + BAR_HEIGHT + 1;
         EFFECT_BASE_Y = TEXT_BASE_Y + 11;
 
-        if (Options.hudPosition == HUDPosition.LEFT) {
+        if (ProviHealthClientConfig.hudPosition == HUDPosition.LEFT) {
             OFFSET_X = 0;
             BAR_X = FRAME_LENGTH - 5;
             EFFECT_X = FRAME_LENGTH + 2;
